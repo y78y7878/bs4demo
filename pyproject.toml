@@ -7,7 +7,11 @@ authors = [
     { name = "y78y7878", email = "y78y7878@gmail.com" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "html5lib>=1.1",
+    "lxml>=6.1.2",
+]
 
 [project.scripts]
 bs4demo = "bs4demo:main"
