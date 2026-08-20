@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeautifulSoup4 超簡單教學</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.8;
+            color: #333;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #888;
+            font-size: 1.2em;
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            color: #764ba2;
+            font-size: 1.8em;
+            margin: 40px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        h3 {
+            color: #667eea;
+            font-size: 1.3em;
+            margin: 25px 0 15px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow-x: auto;
+            font-family: "Consolas", "Courier New", monospace;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        .code-block .comment {
+            color: #6a9955;
+        }
+
+        .code-block .keyword {
+            color: #569cd6;
+        }
+
+        .code-block .string {
+            color: #ce9178;
+        }
+
+        .code-block .function {
+            color: #dcdcaa;
+        }
+
+        .code-block .number {
+            color: #b5cea8;
+        }
+
+        .tip-box {
+            background: #e3f2fd;
+            border-left: 5px solid #2196f3;
+            padding: 15px 20px;
+            border-radius: 0 10px 10px 0;
+            margin: 20px 0;
+        }
+
+        .warning-box {
+            background: #fff3e0;
+            border-left: 5px solid #ff9800;
+            padding: 15px 20px;
+            border-radius: 0 10px 10px 0;
+            margin: 20px 0;
+        }
+
+        .example-box {
+            background: #f3e5f5;
+            border-left: 5px solid #9c27b0;
+            padding: 15px 20px;
+            border-radius: 0 10px 10px 0;
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        .emoji {
+            font-size: 1.5em;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+            color: #999;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🍜 BeautifulSoup4 超簡單教學</h1>
+        <p class="subtitle">用最簡單的方式，學會從網頁上「撈」資料！</p>
+
+        <h2>📖 什麼是 BeautifulSoup4？</h2>
+        <p>
+            想像你是一個<strong>廚師</strong>，網頁就像是一碗<strong>蔬菜湯</strong>。
+            湯裡面有紅蘿蔔、高麗菜、玉米... 但是它們都混在一起，你要怎麼把紅蘿蔔挑出來呢？
+        </p>
+        <p>
+            <span class="highlight">BeautifulSoup4</span>（簡稱 <span class="highlight">bs4</span>）就是你的<strong>「撈湯杓」</strong>！
+            它可以幫你從亂糟糟的網頁程式碼裡面，<strong>精準地撈出</strong>你想要的資料。
+        </p>
+        <p>
+            它是一個 Python 的<strong>工具包</strong>（我們叫它「函式庫」），專門用來<strong>解析</strong>（看懂）網頁的 HTML 程式碼。
+        </p>
+
+        <div class="example-box">
+            <p><strong>🎯 簡單來說：</strong></p>
+            <p>網頁 = 一碗湯 🍲</p>
+            <p>HTML 標籤 = 湯裡的各種食材 🥕🌽🥬</p>
+            <p>BeautifulSoup4 = 你的撈湯杓 🥄</p>
+            <p>你想要的資料 = 你想吃的紅蘿蔔 🥕</p>
+        </div>
+
+        <h2>🔧 怎麼安裝？</h2>
+        <p>安裝 BeautifulSoup4 超級簡單，只要在電腦上輸入一行指令：</p>
+        <div class="code-block">
+            <span class="comment"># 在終端機（Terminal）輸入這行指令</span><br>
+            pip install beautifulsoup4
+        </div>
+        <p>安裝完成後，就可以在 Python 程式裡使用它囉！</p>
+
+        <h2>🚀 開始使用！</h2>
+        <h3>第一步：把 BeautifulSoup4 請進來</h3>
+        <p>就像邀請朋友來家裡玩，我們要先「邀請」BeautifulSoup4 進來我們的程式：</p>
+        <div class="code-block">
+            <span class="keyword">from</span> bs4 <span class="keyword">import</span> BeautifulSoup
+        </div>
+
+        <h3>第二步：準備一碗「湯」</h3>
+        <p>假設我們有一個簡單的網頁，就像這樣：</p>
+        <div class="code-block">
+            <span class="comment"># 這是一小段網頁的 HTML 程式碼</span><br>
+            html = <span class="string">"""</span><br>
+            &lt;html&gt;<br>
+            &nbsp;&nbsp;&lt;body&gt;<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&lt;h1&gt;我的第一個網頁&lt;/h1&gt;<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&lt;p&gt;你好，世界！&lt;/p&gt;<br>
+            &nbsp;&nbsp;&lt;/body&gt;<br>
+            &lt;/html&gt;<br>
+            <span class="string">"""</span>
+        </div>
+
+        <h3>第三步：用撈湯杓撈資料</h3>
+        <div class="code-block">
+            <span class="comment"># 把 HTML 變成 BeautifulSoup 可以處理的物件</span><br>
+            soup = BeautifulSoup(html, <span class="string">'html.parser'</span>)<br><br>
+            <span class="comment"># 撈出標題（h1 標籤）</span><br>
+            title = soup.find(<span class="string">'h1'</span>)<br>
+            <span class="keyword">print</span>(title.text)  <span class="comment"># 會印出：我的第一個網頁</span>
+        </div>
+
+        <h2>🧰 常用的「撈湯」工具</h2>
+        <p>BeautifulSoup4 提供了很多好用的工具，就像廚房的各種鍋碗瓢盆：</p>
+
+        <table>
+            <tr>
+                <th>工具名稱</th>
+                <th>用途</th>
+                <th>範例</th>
+            </tr>
+            <tr>
+                <td><code>find()</code></td>
+                <td>找到<strong>第一個</strong>符合條件的東西</td>
+                <td><code>soup.find('p')</code></td>
+            </tr>
+            <tr>
+                <td><code>find_all()</code></td>
+                <td>找到<strong>所有</strong>符合條件的東西</td>
+                <td><code>soup.find_all('p')</code></td>
+            </tr>
+            <tr>
+                <td><code>.text</code></td>
+                <td>取出標籤裡面的<strong>文字</strong></td>
+                <td><code>soup.find('h1').text</code></td>
+            </tr>
+            <tr>
+                <td><code>.get()</code></td>
+                <td>取出標籤的<strong>屬性</strong>（例如網址）</td>
+                <td><code>a.get('href')</code></td>
+            </tr>
+            <tr>
+                <td><code>select()</code></td>
+                <td>用 CSS 選擇器<strong>精準定位</strong></td>
+                <td><code>soup.select('.class-name')</code></td>
+            </tr>
+        </table>
+
+        <h2>💡 實際範例：撈出所有連結</h2>
+        <p>假設我們要從一個網頁撈出所有連結（<code>&lt;a&gt;</code> 標籤）：</p>
+        <div class="code-block">
+            <span class="comment"># 假設這是網頁的 HTML</span><br>
+            html = <span class="string">"""</span><br>
+            &lt;a href=<span class="string">"https://google.com"</span>&gt;Google&lt;/a&gt;<br>
+            &lt;a href=<span class="string">"https://youtube.com"</span>&gt;YouTube&lt;/a&gt;<br>
+            <span class="string">"""</span><br><br>
+            soup = BeautifulSoup(html, <span class="string">'html.parser'</span>)<br><br>
+            <span class="comment"># 找到所有 a 標籤</span><br>
+            links = soup.find_all(<span class="string">'a'</span>)<br><br>
+            <span class="comment"># 一個一個印出來</span><br>
+            <span class="keyword">for</span> link <span class="keyword">in</span> links:<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">print</span>(link.text, <span class="string">'→'</span>, link.get(<span class="string">'href'</span>))
+        </div>
+        <p>執行結果：</p>
+        <div class="code-block">
+            Google → https://google.com<br>
+            YouTube → https://youtube.com
+        </div>
+
+        <h2>🌐 從真實網站撈資料</h2>
+        <p>在真實世界，我們通常會搭配 <span class="highlight">requests</span> 函式庫，先下載網頁，再用 BeautifulSoup4 解析：</p>
+        <div class="code-block">
+            <span class="keyword">import</span> requests<br>
+            <span class="keyword">from</span> bs4 <span class="keyword">import</span> BeautifulSoup<br><br>
+            <span class="comment"># 1. 下載網頁</span><br>
+            response = requests.get(<span class="string">'https://example.com'</span>)<br><br>
+            <span class="comment"># 2. 解析網頁</span><br>
+            soup = BeautifulSoup(response.text, <span class="string">'html.parser'</span>)<br><br>
+            <span class="comment"># 3. 撈出想要的資料</span><br>
+            title = soup.find(<span class="string">'title'</span>)<br>
+            <span class="keyword">print</span>(<span class="string">'網頁標題：'</span>, title.text)
+        </div>
+
+        <h2>🎮 小遊戲：猜猜看會印出什麼？</h2>
+        <div class="example-box">
+            <p><strong>題目：</strong></p>
+            <div class="code-block">
+                html = <span class="string">'&lt;p class="fruit"&gt;蘋果&lt;/p&gt;&lt;p&gt;香蕉&lt;/p&gt;'</span><br>
+                soup = BeautifulSoup(html, <span class="string">'html.parser'</span>)<br>
+                result = soup.find_all(<span class="string">'p'</span>)<br>
+                <span class="keyword">print</span>(len(result))
+            </div>
+            <p><strong>答案：</strong>會印出 <span class="highlight">2</span>，因為有兩個 <code>&lt;p&gt;</code> 標籤！</p>
+        </div>
+
+        <h2>⚠️ 小提醒</h2>
+        <div class="warning-box">
+            <p><strong>1. 記得要尊重網站！</strong> 不要一直狂抓別人的網站資料，要遵守網站的規則。</p>
+            <p><strong>2. 網頁會改變！</strong> 今天能撈到的資料，明天可能就撈不到了。</p>
+            <p><strong>3. 要安裝才能用！</strong> 記得先執行 <code>pip install beautifulsoup4</code>。</p>
+        </div>
+
+        <div class="tip-box">
+            <p><strong>💡 小秘訣：</strong> 如果你不確定網頁長什麼樣子，可以在瀏覽器按 <strong>F12</strong>（開發者工具），就可以看到網頁的 HTML 程式碼囉！</p>
+        </div>
+
+        <h2>📚 重點整理</h2>
+        <table>
+            <tr>
+                <th>步驟</th>
+                <th>做什麼</th>
+                <th>程式碼</th>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td>安裝</td>
+                <td><code>pip install beautifulsoup4</code></td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>邀請</td>
+                <td><code>from bs4 import BeautifulSoup</code></td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>煮湯</td>
+                <td><code>soup = BeautifulSoup(html, 'html.parser')</code></td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>撈湯</td>
+                <td><code>soup.find('標籤')</code> 或 <code>soup.find_all('標籤')</code></td>
+            </tr>
+        </table>
+
+        <h2>🎉 恭喜你！</h2>
+        <p>
+            你現在已經學會 BeautifulSoup4 的基本功了！🎊
+            就像學會了用撈湯杓，接下來你可以開始練習撈各種不同的「湯」，
+            從網路上撈出你想要的任何資料！
+        </p>
+        <p>
+            記住：<strong>多練習就會越來越熟練</strong>，就像學騎腳踏車一樣，
+            剛開始可能會跌倒，但很快就會騎得很好了！加油！💪
+        </p>
+
+        <div class="footer">
+            <p>Made with ❤️ for learning Python & BeautifulSoup4</p>
+        </div>
+    </div>
+</body>
+</html>
