@@ -29,8 +29,8 @@ print(f"股票名稱: {stock_name_tag.text}")
 stock_price = soup.find('span', class_="Fz(32px) Fw(b) Lh(1) Mend(16px) D(f) Ai(c) C($c-trend-up)")
 print(f"股票價格: {stock_price.text}")
 
-stock_volume = soup.find('span', class_="Fz(16px) C($c-link-text) Mb(4px)")
-print(f"股票成交量: {stock_volume.text}")
+stock_volume = soup.find_all('span', class_="Fz(16px) C($c-link-text) Mb(4px)")
+print(f"股票成交量: {stock_volume[0].text}")
 
-stock_PE = soup.find('span', class_="Fz(16px) C($c-link-text) Mb(4px)")
-print(f"股票本益比: {stock_PE.text}")
+stock_PE = soup.find_all('span', class_="Fz(16px) C($c-link-text) Mb(4px)")
+print(f"股票本益比: {stock_PE[1].text}")
